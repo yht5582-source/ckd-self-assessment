@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://pahnkmnuvqmjygkfbyut.supabase.co; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
-<meta name="robots" content="noindex, nofollow, noarchive"><title>CKD 自評協作室｜團隊版 v7.2</title>
+<meta name="robots" content="noindex, nofollow, noarchive"><title>CKD 自評協作室｜團隊版 v7.3</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f6f6;color:#18374a;font:16px/1.65 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}header,.bar,.line,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#123344;color:white;padding:16px max(4vw,18px)}header b{font-size:20px}header span{font-size:14px;color:#c0e7e2}.logo{letter-spacing:2px;padding:3px 10px;border:1px solid #74bcb5;border-radius:9px}.grow{flex:1}main{max-width:1550px;margin:0 auto;padding:22px 3.5vw}.card,dialog{padding:22px;background:white;border:1px solid #d7e3e4;border-radius:16px;box-shadow:0 4px 15px #163c4407}dialog{width:min(94%,700px);max-height:87vh;color:inherit}dialog::backdrop{background:#112f41aa}h1,h2,h3,p{margin:0 0 12px}h1{font-size:27px;line-height:1.4}h2{font-size:21px}h3{font-size:16px}small,.sub,footer{font-size:14px;color:#526d7b}.start{display:grid;grid-template-columns:1.1fr 1fr;gap:5%;align-items:center;max-width:900px;margin:8vh auto}.start h1{font-size:clamp(28px,3vw,38px)}.kicker{font-weight:700;letter-spacing:1px;color:#08776c;font-size:14px;margin-bottom:12px}.prompt,.warn{background:#fff4db;color:#814209;padding:12px 15px;border-radius:9px}.ok{color:#067363}.warn:empty{display:none}
 input,button,textarea,select{font:inherit;font-size:15px;line-height:1.55;border-radius:8px;border:1px solid #bfd0d3;background:white;color:inherit;padding:9px 11px;max-width:100%}button,summary{cursor:pointer;font-weight:600}button:hover{background:#ecf8f6;border-color:#338d84}button:disabled{opacity:.55;cursor:default}button.primary{background:#076e65;border-color:#076e65;color:white}button.primary:hover{background:#09574f}button.amber{color:#88420b;border-color:#d5a26e}label{display:block;font-weight:600;margin:12px 0 5px}input,textarea,form button{width:100%}textarea{font-size:16px;line-height:1.85;resize:vertical;padding:13px;display:block}textarea:read-only,input:read-only{background:#f3f7f7}form button,.mt{margin-top:14px}.line{justify-content:space-between}.grid{display:grid;grid-template-columns:minmax(280px,29%) minmax(0,1fr);gap:18px;align-items:start}.grid>aside{padding:14px;position:sticky;top:10px}.metric{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-bottom:18px;padding:13px 20px}.metric strong{font-size:24px;color:#08766c;font-variant-numeric:tabular-nums}progress{width:130px;accent-color:#078178}#list{overflow:auto;max-height:calc(100vh - 295px);min-height:180px}#list button{display:block;text-align:left;width:100%;border:1px solid transparent;border-bottom-color:#e4eded;border-radius:6px;padding:11px}#list button.active{background:#e3f5f0;border-color:#5aafa6}.tag{background:#e2f2ef;color:#08655c;font-size:13px;font-weight:650;border-radius:6px;padding:3px 8px}.p1{background:#ffebdf;color:#a44413}.p2{background:#fff1c9;color:#76510a}.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.cols>*{min-width:0}.panel{background:#f0f7f6;border-left:4px solid #289387;border-radius:5px;padding:14px;margin:14px 0}.pre,pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}pre{max-height:42vh;overflow:auto;margin:8px 0;padding:10px;background:#f4f7f8}details{border-top:1px solid #deeaeb;padding:12px 0}summary{color:#175968}#notes{min-height:90px}#draft{min-height:340px}#editbar{position:sticky;bottom:0;padding:10px 0;background:#fff;z-index:1;border-top:1px solid #dce7e7;margin:12px 0}footer{padding:14px 0}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#163e4c;color:white;border-radius:10px;padding:10px 20px;z-index:5;max-width:90vw}#toast:empty,[hidden]{display:none!important}.msg{padding:10px 0;border-bottom:1px solid #e1ebed;overflow-wrap:anywhere}.msg p{margin:4px 0}.break{overflow-wrap:anywhere}a{color:#00675e}
@@ -58,10 +58,24 @@ input,button,textarea,select{font:inherit;font-size:15px;line-height:1.55;border
 #imgView{width:96%;max-width:1400px;max-height:96vh;padding:14px}#imgView h2{font-size:18px;margin:0;overflow-wrap:anywhere;flex:1;min-width:0}#imgLarge{display:block;max-width:100%;max-height:calc(96vh - 100px);margin:10px auto 0}
 #imgbox.drop{outline:3px dashed #2f8f86;outline-offset:-3px}
 #imgAddTop{border-color:#2f8f86;color:#076e65}
+/* v7.3 built-in manual */
+header .help-open{color:#153444}
+#helpDialog{width:min(96%,980px);max-height:92vh;padding:0;overflow:hidden}#helpDialog[open]{display:flex;flex-direction:column}
+#helpTop{padding:16px 22px 10px;border-bottom:1px solid #d7e3e4}#helpTop h2{margin:0}#helpNav{margin-top:10px;gap:6px}#helpNav button{font-size:14px;padding:5px 10px}
+#helpBody{overflow:auto;padding:6px 22px 24px}
+.manual section{padding-top:16px}.manual h3{font-size:19px;color:#08665d;margin:0 0 10px}.manual h4{font-size:16px;margin:16px 0 6px}
+.manual ol,.manual ul{margin:0 0 12px;padding-left:26px}.manual li{margin:5px 0}.manual p{margin:0 0 10px}
+.manual table{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:15px}.manual th,.manual td{border:1px solid #b7cecd;padding:8px 10px;text-align:left;vertical-align:top}.manual th{background:#e5f3f1;white-space:nowrap}
+.manual .tip{background:#fff4db;color:#6f3a08;padding:10px 14px;border-radius:8px}
+.manual details{padding:9px 0}.manual details p{margin:8px 0 4px}#helpFind{max-width:340px;margin-bottom:8px}
+#helpPrint{display:none}
+@media(max-width:600px){#helpTop{padding:12px 14px 8px}#helpBody{padding:4px 14px 20px}.manual th{white-space:normal}}
+@media print{body.printing-help>*{display:none!important}body.printing-help>#helpPrint{display:block!important;font-size:12pt;line-height:1.6;color:#18374a}body.printing-help{background:white}
+#helpPrint{padding:0 2px}#helpPrint h1{font-size:20pt}#helpPrint .manual table{font-size:11pt}#helpPrint tr,#helpPrint li,#helpPrint details,#helpPrint .tip{break-inside:avoid}#helpPrint h3,#helpPrint h4{break-after:avoid}#helpPrint summary{list-style:none}#helpPrint summary::-webkit-details-marker{display:none}#helpPrint .screen-only{display:none}@page{size:A4;margin:16mm 15mm}}
 </style></head><body>
-<header><b class="logo">CKD</b><b>自評協作室</b><span>團隊版</span><span id="ckd-release" style="display:inline-block;white-space:nowrap;font-size:0.9rem;font-weight:650;color:#103b43;background:#ceeee8;border-radius:0.35rem;padding:0.12rem 0.55rem">系統版本 v7.2</span><span class="grow"></span><span id="who"></span><button id="logout" hidden style="color:#153444">登出</button></header>
+<header><b class="logo">CKD</b><b>自評協作室</b><span>團隊版</span><span id="ckd-release" style="display:inline-block;white-space:nowrap;font-size:0.9rem;font-weight:650;color:#103b43;background:#ceeee8;border-radius:0.35rem;padding:0.12rem 0.55rem">系統版本 v7.3</span><span class="grow"></span><span id="who"></span><button type="button" class="help-open" aria-haspopup="dialog">使用說明暨 Q&amp;A</button><button id="logout" hidden style="color:#153444">登出</button></header>
 <main>
-<section id="start" class="start"><div><div class="kicker">慢性腎臟病 ・ 疾病照護品質認證</div><h1>自評修訂與改善追蹤</h1><p>依章節負責人分工，對照查核建議修訂內文與佐證，負責人完成後按「送覆核」，經主任核准才列為已完成。團隊可閱讀各條最新版本並留言。</p><p class="sub">115 年 12 月 13 日底稿　／　3 章 39 條<br>需連線使用。關閉網頁後需重新登入。</p><p class="prompt" id="private" hidden>本檔內含院內底稿，僅供管理員保管。請另發團隊版給已授權人員。</p></div>
+<section id="start" class="start"><div><div class="kicker">慢性腎臟病 ・ 疾病照護品質認證</div><h1>自評修訂與改善追蹤</h1><p>依章節負責人分工，對照查核建議修訂內文與佐證，負責人完成後按「送覆核」，經主任核准才列為已完成。團隊可閱讀各條最新版本並留言。</p><p class="sub">115 年 12 月 13 日底稿　／　3 章 39 條<br>需連線使用。關閉網頁後需重新登入。</p><p><button type="button" class="help-open primary" aria-haspopup="dialog">使用說明暨 Q&amp;A</button></p><p class="prompt" id="private" hidden>本檔內含院內底稿，僅供管理員保管。請另發團隊版給已授權人員。</p></div>
 <form class="card" id="login"><h2>登入工作表</h2><p class="sub">請使用原有 CKD 自評協作帳號與密碼登入，不必重新註冊。</p><p class="warn" id="embed" hidden>目前在內嵌視窗中，連線可能受限。若無法登入，請用 Safari 或 Chrome 直接開啟本網頁。</p><label for="email">電子信箱</label><input type="email" id="email" autocomplete="username" required><label for="pass">工作表密碼</label><input type="password" id="pass" required autocomplete="current-password"><button class="primary" id="go">登入</button><div class="warn mt" id="autherr" role="alert"></div><button type="button" id="probe">測試連線（免輸入密碼）</button><div id="result" class="sub mt" role="status" aria-live="polite"></div><details class="mt" id="first" hidden><summary>首次設定管理員帳號</summary><p>在 <a class="dash" target="_blank" rel="noreferrer">Supabase 使用者管理</a> 點 Add user → Create new user，使用指定管理信箱，自訂密碼並確認 Auto Confirm User 已勾選。建立後回到本頁登入。</p></details></form></section>
 <section id="workspace" hidden>
 <div class="card metric"><span>已完成 <strong id="count"></strong></span><progress id="meter" max="39" value="0"></progress><span>待覆核 <strong id="pending"></strong></span><span>退回 <strong id="returned"></strong></span><span>待指定 <strong id="unassigned"></strong></span><span class="grow"></span><small id="sync" aria-live="polite"></small><button id="refresh">同步</button><button id="team" hidden>成員管理</button><button id="export">匯出 Word</button><button id="pw">改密碼</button></div>
@@ -90,6 +104,38 @@ input,button,textarea,select{font:inherit;font-size:15px;line-height:1.55;border
 <footer>115/12/13 上傳版（原檔名 1151211）　｜　自評等級沿用底稿，修訂進度另計。<span class="grow"></span>每 20 秒檢查更新・請勿輸入病人識別資料</footer></section>
 <div id="toast" role="status"></div>
 <dialog id="presentDialog" aria-labelledby="presentHeading"><div id="presentPanel"><div id="presentBar"><h2 id="presentHeading"></h2><button type="button" id="closePresent" autofocus>返回原版面（Esc）</button></div><div id="presentBody" role="region" aria-label="執行狀況說明全螢幕展示" tabindex="0"></div></div></dialog>
+<dialog id="helpDialog" aria-labelledby="helpTitle"><div id="helpTop"><div class="line"><h2 id="helpTitle">使用說明暨 Q&amp;A</h2><div class="bar"><button type="button" id="helpPdf">列印／存成 PDF</button><button type="button" data-close autofocus>關閉</button></div></div><div class="bar" id="helpNav"><button type="button" data-to="help-start">快速開始</button><button type="button" data-to="help-fields">欄位與進度</button><button type="button" data-to="help-table">正文與表格</button><button type="button" data-to="help-image">載入圖檔</button><button type="button" data-to="help-word">Word 與版本</button><button type="button" data-to="help-qa" class="primary">常見問題 Q&amp;A</button></div></div><div id="helpBody" class="manual" tabindex="0"><section id="help-start"><h3>一、快速開始</h3><ol>
+<li><b>登入：</b>用 Chrome、Edge 或 Safari 開啟本網站，輸入開通時的信箱與密碼。首次登入後請按「改密碼」，新密碼至少 12 個字元。</li>
+<li><b>找到條文：</b>按「我可編輯」，再點選自己負責的條號。已送覆核的條文請按「我負責」查看。</li>
+<li><b>修訂：</b>先看「查核發現」與「修正建議」，再修改正文、自評與佐證說明，並載入圖檔。</li>
+<li><b>確認已儲存：</b>停止輸入約 2 秒會自動儲存，也可以按「儲存草稿」。看到「已儲存」才算完成。</li>
+<li><b>送覆核：</b>圖檔與圖說都完成後，按「送覆核」。主任核准後才會列為「已完成」。</li></ol>
+<p class="tip">上傳或填寫前，請先遮蔽病人姓名、病歷號、身分證字號等個資。使用公用電腦時，離開前請登出。</p></section>
+<section id="help-fields"><h3>二、欄位與進度</h3><table><thead><tr><th scope="col">欄位</th><th scope="col">填寫方式</th></tr></thead><tbody><tr><th scope="row">執行狀況說明</th><td>正式的認證正文：作法、頻率、執行結果、改善情形及佐證編號。可展開「對照 12/13 原文」核對底稿。</td></tr><tr><th scope="row">自評</th><td>依現有證據選擇完全符合、部分符合、不符合或待評定。</td></tr><tr><th scope="row">佐證、修正說明與待確認事項</th><td>寫明文件名稱、日期、版號、存放位置，以及還缺什麼。這一欄不會匯出到 Word。</td></tr><tr><th scope="row">圖檔佐證</th><td>放去識別化的圖片並填寫圖說，正文用「見附圖 1」引用。</td></tr><tr><th scope="row">團隊留言</th><td>討論問題用，按「發送留言」後全體成員可見，不會改到正文。</td></tr></tbody></table><table><thead><tr><th scope="col">進度</th><th scope="col">意思與下一步</th></tr></thead><tbody><tr><th scope="row">待修訂／修訂中</th><td>負責人可以修改；完成後按「送覆核」。</td></tr><tr><th scope="row">待覆核</th><td>已送主任，負責人暫停修改正文與圖檔。</td></tr><tr><th scope="row">退回修訂</th><td>依主任意見修正後，再次送覆核。</td></tr><tr><th scope="row">已完成</th><td>主任已核准並鎖定。如需更正，請主任先退回。</td></tr></tbody></table></section>
+<section id="help-table"><h3>三、正文與表格</h3><ul>
+<li><b>修改文字：</b>按「編輯文字」，正文與表格都可以直接點選修改，表格會保持對齊。改完按「表格對齊預覽」檢查。</li>
+<li><b>增刪列或欄：</b>按「編輯表格 1」等按鈕，改完按「套用至草稿」。</li>
+<li><b>從 Excel 貼上：</b>複製含表頭的範圍，在「編輯文字」時貼到正文；也可以按「由選取文字／貼上表格」，貼上後按「轉成表格」，再按「套用至草稿」。每列欄數須一致，最多 200 列、20 欄。</li>
+<li><b>新增空白表格：</b>按「編輯文字」並把游標放在要插入的位置，再按「新增表格」。沒有指定位置時會加在最後面。</li>
+<li><b>刪除整張表格：</b>按「編輯文字」，再按表格下方的「刪除此表格」。</li>
+<li><b>標記藍色重點：</b>在「編輯文字」時選取同一段落的文字，再按此鈕；匯出 Word 時會顯示為藍色。</li>
+<li><b>會議展示：</b>按「全螢幕展示」放大正文與表格，按 Esc 返回。</li></ul></section>
+<section id="help-image"><h3>四、載入圖檔</h3><ol>
+<li>開啟可以編輯的條文，按上方的「載入圖檔」並選擇圖片，可一次選多張。也可以把圖片拖曳到條文上，或截圖後直接貼上（Ctrl+V，Mac 按 ⌘V）。</li>
+<li>等待出現「已載入 N 張圖檔」，並確認縮圖正確。上傳期間請勿關閉網頁。</li>
+<li>在圖片下方填寫圖說（最多 200 字），點一下空白處，看到「圖說已儲存」即可。</li>
+<li>用「前移」「後移」調整順序，點縮圖可以放大。正文以「見附圖 1」對應。</li></ol>
+<ul><li>每條最多 20 張，每張原始檔不超過 20 MB。可用 JPG、PNG、WebP、GIF、BMP。</li>
+<li>系統會自動縮圖並轉成 JPG（長邊最多 2,000 像素），動態 GIF 只保留靜態畫面，請自行保留原始檔。</li>
+<li>送覆核後，負責人不能再增刪圖檔，請先確認圖檔齊全。</li></ul>
+<p class="tip">圖檔刪除後無法復原，也不包含在版本紀錄中。</p></section>
+<section id="help-word"><h3>五、匯出 Word 與版本紀錄</h3><ul>
+<li><b>匯出範圍：</b>按「匯出 Word」會匯出目前清單中的條文。只要一條時，請先篩選到剩一條；要匯出全部時，請先按「清除篩選」，確認為 39 / 39。</li>
+<li><b>附上圖檔：</b>有圖檔時會詢問，按「確定」附在各條文末，按「取消」只匯出文字與表格。</li>
+<li><b>下載後請核對：</b>條數、表格、圖號、頁數與送審格式。Word 內的修改不會回到本網站，請在網站上修正。</li>
+<li><b>找回舊版：</b>展開「版本紀錄・最近 100 版」，按「將此版內文、自評及佐證帶回草稿」。這會取代目前草稿，請先與共同負責人確認。</li></ul></section>
+<section id="help-qa"><h3>六、常見問題 Q&amp;A</h3><input id="helpFind" class="screen-only" type="search" placeholder="搜尋問題，例如：圖檔、登入" aria-label="搜尋常見問題"><p id="helpNone" hidden>沒有符合的問題，請換個關鍵字。</p><details class="qa"><summary>Q1　為什麼畫面還是舊版本？</summary><p>瀏覽器可能暫存了舊網頁。先確認內容「已儲存」，再重新整理；若版本仍舊，等約 10 分鐘再試。原 chatgpt.site 舊網址請不要再使用，請一律從本網站登入。</p></details><details class="qa"><summary>Q2　無法登入怎麼辦？</summary><p>先按登入框下方的「測試連線（免輸入密碼）」，確認網路正常。再核對完整信箱與最新密碼。仍無法登入請聯絡管理員重設，不必重新註冊。</p></details><details class="qa"><summary>Q3　找不到我的條文，或不能修改？</summary><p>按「清除篩選」，再按「我負責」查看負責人與進度。「待覆核」及「已完成」的條文會鎖定，須由主任退回修訂才能再改。若清單中沒有您負責的條文，請聯絡管理員。</p></details><details class="qa"><summary>Q4　顯示「未儲存」，或其他人看不到我的修改？</summary><p>請保留分頁，不要關閉或重新整理。確認網路後按「儲存草稿」，看到「已儲存」與版號才算完成，再請對方按「同步」。留言要另外按「發送留言」。</p></details><details class="qa"><summary>Q5　出現「有較新的版本」怎麼辦？</summary><p>表示有人先存了同一條。您的草稿仍在編輯區：請比對兩版、手動整合後，按「已手動合併，儲存為新版」。只有確定不需要自己的修改時，才按「放棄修改，載入雲端版」。</p></details><details class="qa"><summary>Q6　編輯文字時，表格為什麼變成一格一格的？</summary><p>這是為了讓欄位保持對齊。直接點格子就能改字，正文則在表格上下的文字區修改。增刪列或欄請按上方的「編輯表格」。</p></details><details class="qa"><summary>Q7　怎麼刪除整張表格？</summary><p>按「編輯文字」，再按該表格下方的「刪除此表格」。誤刪時可從「版本紀錄」找回。</p></details><details class="qa"><summary>Q8　「載入圖檔」按了不能選圖？</summary><p>畫面下方會出現原因。常見的是：條文已送覆核或完成、不是您負責的條文、已達 20 張，或圖檔清單還沒讀取完成（請按「同步」再試）。</p></details><details class="qa"><summary>Q9　圖檔上傳失敗？</summary><p>請看「圖檔佐證」區的黃色訊息。iPhone 的 HEIC 照片可能無法讀取，請另存為 JPG 或截圖後再試。訊息若提到權限、儲存區或伺服器，請截圖給管理員，不要重複上傳。</p></details><details class="qa"><summary>Q10　PDF、Word 或 PowerPoint 裡的圖怎麼放？</summary><p>這些檔案不能直接上傳。請把需要的部分截圖，回到該條文按 Ctrl+V（Mac 按 ⌘V）貼上。</p></details><details class="qa"><summary>Q11　圖片可以放進表格或正文中間嗎？</summary><p>目前不行。圖片會放在該條文的「圖檔佐證」區，請在正文或表格格內寫「見附圖 1」。調整圖片順序後，附圖編號會跟著變，請再核對。</p></details><details class="qa"><summary>Q12　已儲存，為什麼還不是「已完成」？</summary><p>儲存只是保留草稿。修訂完成後要按「送覆核」，由主任核准後才會列為「已完成」。</p></details><details class="qa"><summary>Q13　改錯了可以復原嗎？</summary><p>正文、自評與佐證說明可以：展開「版本紀錄」，選擇舊版帶回草稿。圖檔刪除後無法復原，請自行保留原始圖檔。</p></details><details class="qa"><summary>Q14　匯出的 Word 沒有圖片？</summary><p>匯出時若有圖檔會跳出詢問，要按「確定」才會附在各條文末；按「取消」只匯出文字與表格。</p></details>
+<p class="tip" style="margin-top:12px">問題仍未解決時，請回報條號、操作時間與錯誤訊息截圖。請勿傳送密碼或病人個資。</p></section></div></dialog>
 <dialog id="members"><div class="line"><h2>成員管理</h2><button data-close>關閉</button></div><p>先到 <a class="dash" target="_blank" rel="noreferrer">Supabase 使用者管理</a> 選 Add user → Create new user，確認本人信箱、建立個別帳號後，在此指定權限。請以安全管道交付臨時密碼，並請本人登入後改密碼。</p><p class="sub">已開通者皆可閱讀全表、匯出及留言。章節負責人依姓名比對，修改自己負責的條文並送覆核。秘書可編修尚未送覆核的條文。主任（管理員）可指派、退回及核准；只有已送覆核的條文才可核准完成。停用會阻擋後續存取。</p>
 <form id="member"><label for="addr">已確認的信箱</label><input type="email" id="addr" required><div class="cols"><div><label for="name">姓名</label><input id="name" required maxlength="48" list="people"><datalist id="people"></datalist></div><div><label for="role">權限</label><select id="role"><option value="reader">閱覽與留言</option><option value="editor">章節負責人</option><option value="secretary">秘書</option><option value="disabled">停用</option></select></div></div><button class="primary" id="grant">儲存成員權限</button></form><p id="memberErr" role="status" class="mt"></p><div id="roster"></div></dialog>
 <dialog id="password"><div class="line"><h2>變更工作表密碼</h2><button data-close>關閉</button></div><form id="change"><label for="newPw">新密碼（至少 12 字元）</label><input type="password" id="newPw" autocomplete="new-password" minlength="12" required><label for="repeat">再輸入一次</label><input id="repeat" autocomplete="new-password" type="password" minlength="12" required><button class="primary">更新密碼</button></form><p id="pwErr" role="status"></p></dialog>
@@ -23872,6 +23918,22 @@ function renderImages(){
   f.append(cap);box.append(f)
  })
 }
+// Built-in manual: available before and after sign-in; printing uses a full copy with every answer open.
+document.querySelectorAll('.help-open').forEach(b=>b.onclick=()=>{$('helpDialog').showModal();$('helpBody').scrollTop=0});
+document.querySelectorAll('#helpNav button').forEach(b=>b.onclick=()=>{$('helpBody').scrollTop+=$(b.dataset.to).getBoundingClientRect().top-$('helpBody').getBoundingClientRect().top});
+$('helpFind').oninput=()=>{
+ const q=$('helpFind').value.trim().toLowerCase();let n=0;
+ for(const d of document.querySelectorAll('#helpBody .qa')){const hit=!q||d.textContent.toLowerCase().includes(q);d.hidden=!hit;d.open=!!q&&hit;n+=hit}
+ show('helpNone',!n)
+};
+$('helpPdf').onclick=()=>{
+ $('helpPrint')?.remove();const box=el('div');box.id='helpPrint';
+ const body=el('div','','manual');body.innerHTML=$('helpBody').innerHTML;for(const x of body.querySelectorAll('[id]'))x.removeAttribute('id');
+ for(const x of body.querySelectorAll('.screen-only,p[hidden]'))x.remove();for(const d of body.querySelectorAll('details')){d.open=true;d.hidden=false}
+ box.append(el('h1','CKD 自評協作室　使用說明暨 Q&A'),el('p',$('ckd-release').textContent+'　'+location.origin+location.pathname),body);
+ document.body.append(box);document.body.classList.add('printing-help');window.print()
+};
+window.addEventListener('afterprint',()=>{document.body.classList.remove('printing-help');$('helpPrint')?.remove()});
 async function imgJob(fn,done){
  imgJobs++;imgLoad++;txt('imgErr','');$('imgAdd').disabled=true;
  try{await fn();if(done)toast(done);return true}catch(e){txt('imgErr',msg(e));toast(msg(e));imgSig='';return false}
