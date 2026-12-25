@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://pahnkmnuvqmjygkfbyut.supabase.co; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
-<meta name="robots" content="noindex, nofollow, noarchive"><title>CKD 自評協作室｜團隊版 v7.1</title>
+<meta name="robots" content="noindex, nofollow, noarchive"><title>CKD 自評協作室｜團隊版 v7.2</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f6f6;color:#18374a;font:16px/1.65 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}header,.bar,.line,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#123344;color:white;padding:16px max(4vw,18px)}header b{font-size:20px}header span{font-size:14px;color:#c0e7e2}.logo{letter-spacing:2px;padding:3px 10px;border:1px solid #74bcb5;border-radius:9px}.grow{flex:1}main{max-width:1550px;margin:0 auto;padding:22px 3.5vw}.card,dialog{padding:22px;background:white;border:1px solid #d7e3e4;border-radius:16px;box-shadow:0 4px 15px #163c4407}dialog{width:min(94%,700px);max-height:87vh;color:inherit}dialog::backdrop{background:#112f41aa}h1,h2,h3,p{margin:0 0 12px}h1{font-size:27px;line-height:1.4}h2{font-size:21px}h3{font-size:16px}small,.sub,footer{font-size:14px;color:#526d7b}.start{display:grid;grid-template-columns:1.1fr 1fr;gap:5%;align-items:center;max-width:900px;margin:8vh auto}.start h1{font-size:clamp(28px,3vw,38px)}.kicker{font-weight:700;letter-spacing:1px;color:#08776c;font-size:14px;margin-bottom:12px}.prompt,.warn{background:#fff4db;color:#814209;padding:12px 15px;border-radius:9px}.ok{color:#067363}.warn:empty{display:none}
 input,button,textarea,select{font:inherit;font-size:15px;line-height:1.55;border-radius:8px;border:1px solid #bfd0d3;background:white;color:inherit;padding:9px 11px;max-width:100%}button,summary{cursor:pointer;font-weight:600}button:hover{background:#ecf8f6;border-color:#338d84}button:disabled{opacity:.55;cursor:default}button.primary{background:#076e65;border-color:#076e65;color:white}button.primary:hover{background:#09574f}button.amber{color:#88420b;border-color:#d5a26e}label{display:block;font-weight:600;margin:12px 0 5px}input,textarea,form button{width:100%}textarea{font-size:16px;line-height:1.85;resize:vertical;padding:13px;display:block}textarea:read-only,input:read-only{background:#f3f7f7}form button,.mt{margin-top:14px}.line{justify-content:space-between}.grid{display:grid;grid-template-columns:minmax(280px,29%) minmax(0,1fr);gap:18px;align-items:start}.grid>aside{padding:14px;position:sticky;top:10px}.metric{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-bottom:18px;padding:13px 20px}.metric strong{font-size:24px;color:#08766c;font-variant-numeric:tabular-nums}progress{width:130px;accent-color:#078178}#list{overflow:auto;max-height:calc(100vh - 295px);min-height:180px}#list button{display:block;text-align:left;width:100%;border:1px solid transparent;border-bottom-color:#e4eded;border-radius:6px;padding:11px}#list button.active{background:#e3f5f0;border-color:#5aafa6}.tag{background:#e2f2ef;color:#08655c;font-size:13px;font-weight:650;border-radius:6px;padding:3px 8px}.p1{background:#ffebdf;color:#a44413}.p2{background:#fff1c9;color:#76510a}.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.cols>*{min-width:0}.panel{background:#f0f7f6;border-left:4px solid #289387;border-radius:5px;padding:14px;margin:14px 0}.pre,pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}pre{max-height:42vh;overflow:auto;margin:8px 0;padding:10px;background:#f4f7f8}details{border-top:1px solid #deeaeb;padding:12px 0}summary{color:#175968}#notes{min-height:90px}#draft{min-height:340px}#editbar{position:sticky;bottom:0;padding:10px 0;background:#fff;z-index:1;border-top:1px solid #dce7e7;margin:12px 0}footer{padding:14px 0}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#163e4c;color:white;border-radius:10px;padding:10px 20px;z-index:5;max-width:90vw}#toast:empty,[hidden]{display:none!important}.msg{padding:10px 0;border-bottom:1px solid #e1ebed;overflow-wrap:anywhere}.msg p{margin:4px 0}.break{overflow-wrap:anywhere}a{color:#00675e}
@@ -56,8 +56,10 @@ input,button,textarea,select{font:inherit;font-size:15px;line-height:1.55;border
 .img-thumb{display:block;width:100%;height:160px;padding:0;overflow:hidden;background:#eef3f3}.img-thumb img{width:100%;height:100%;object-fit:contain;display:block}
 #images figcaption{display:grid;gap:6px;margin-top:8px;overflow-wrap:anywhere}#images figcaption .bar button{font-size:14px;padding:6px 10px}
 #imgView{width:96%;max-width:1400px;max-height:96vh;padding:14px}#imgView h2{font-size:18px;margin:0;overflow-wrap:anywhere;flex:1;min-width:0}#imgLarge{display:block;max-width:100%;max-height:calc(96vh - 100px);margin:10px auto 0}
+#imgbox.drop{outline:3px dashed #2f8f86;outline-offset:-3px}
+#imgAddTop{border-color:#2f8f86;color:#076e65}
 </style></head><body>
-<header><b class="logo">CKD</b><b>自評協作室</b><span>團隊版</span><span id="ckd-release" style="display:inline-block;white-space:nowrap;font-size:0.9rem;font-weight:650;color:#103b43;background:#ceeee8;border-radius:0.35rem;padding:0.12rem 0.55rem">系統版本 v7.1</span><span class="grow"></span><span id="who"></span><button id="logout" hidden style="color:#153444">登出</button></header>
+<header><b class="logo">CKD</b><b>自評協作室</b><span>團隊版</span><span id="ckd-release" style="display:inline-block;white-space:nowrap;font-size:0.9rem;font-weight:650;color:#103b43;background:#ceeee8;border-radius:0.35rem;padding:0.12rem 0.55rem">系統版本 v7.2</span><span class="grow"></span><span id="who"></span><button id="logout" hidden style="color:#153444">登出</button></header>
 <main>
 <section id="start" class="start"><div><div class="kicker">慢性腎臟病 ・ 疾病照護品質認證</div><h1>自評修訂與改善追蹤</h1><p>依章節負責人分工，對照查核建議修訂內文與佐證，負責人完成後按「送覆核」，經主任核准才列為已完成。團隊可閱讀各條最新版本並留言。</p><p class="sub">115 年 12 月 13 日底稿　／　3 章 39 條<br>需連線使用。關閉網頁後需重新登入。</p><p class="prompt" id="private" hidden>本檔內含院內底稿，僅供管理員保管。請另發團隊版給已授權人員。</p></div>
 <form class="card" id="login"><h2>登入工作表</h2><p class="sub">請使用原有 CKD 自評協作帳號與密碼登入，不必重新註冊。</p><p class="warn" id="embed" hidden>目前在內嵌視窗中，連線可能受限。若無法登入，請用 Safari 或 Chrome 直接開啟本網頁。</p><label for="email">電子信箱</label><input type="email" id="email" autocomplete="username" required><label for="pass">工作表密碼</label><input type="password" id="pass" required autocomplete="current-password"><button class="primary" id="go">登入</button><div class="warn mt" id="autherr" role="alert"></div><button type="button" id="probe">測試連線（免輸入密碼）</button><div id="result" class="sub mt" role="status" aria-live="polite"></div><details class="mt" id="first" hidden><summary>首次設定管理員帳號</summary><p>在 <a class="dash" target="_blank" rel="noreferrer">Supabase 使用者管理</a> 點 Add user → Create new user，使用指定管理信箱，自訂密碼並確認 Auto Confirm User 已勾選。建立後回到本頁登入。</p></details></form></section>
@@ -78,9 +80,9 @@ input,button,textarea,select{font:inherit;font-size:15px;line-height:1.55;border
 <div class="panel"><b>查核發現</b><p id="note" class="pre"></p><b class="ok">修正建議</b><div id="action" class="pre"></div></div>
 <details id="origin"><summary id="sourceTitle"></summary><pre id="body"></pre></details>
 <div class="line"><label for="draft">執行狀況說明</label><div class="bar"><small id="letters"></small><label style="margin:0" for="grade">自評</label><select id="grade"><option>完全符合</option><option>部分符合</option><option>不符合</option><option>待評定</option></select></div></div>
-<div class="line"><small>停止輸入 2 秒自動存檔，送覆核前請確認已儲存。</small><strong id="quick" class="ok" aria-live="polite"></strong></div><div class="table-tools" id="tabletools"><div class="bar"><button type="button" id="presentDraft" aria-haspopup="dialog">全螢幕展示</button><button type="button" id="draftMode" class="primary" aria-controls="draft draftPreview draftEdit">編輯文字</button><button type="button" id="newTable">新增表格</button><button type="button" id="pasteTable">由選取文字／貼上表格</button><button type="button" id="blueText">標記藍色重點</button></div><div id="tablelist" class="bar" aria-live="polite"></div><small id="tablehint">按「編輯文字」可直接修改正文與表格內的文字，表格會維持對齊；增刪列、欄請按表格編輯鈕。亦可從 Excel 貼入；藍色重點於 Word 匯出時呈現。</small></div><div id="draftPreview" role="region" aria-label="執行狀況說明（表格對齊預覽）" tabindex="0" hidden></div><div id="draftEdit" role="group" aria-label="執行狀況說明（編輯）" hidden></div><textarea id="draft" maxlength="100000"></textarea>
+<div class="line"><small>停止輸入 2 秒自動存檔，送覆核前請確認已儲存。</small><strong id="quick" class="ok" aria-live="polite"></strong></div><div class="table-tools" id="tabletools"><div class="bar"><button type="button" id="presentDraft" aria-haspopup="dialog">全螢幕展示</button><button type="button" id="draftMode" class="primary" aria-controls="draft draftPreview draftEdit">編輯文字</button><button type="button" id="newTable">新增表格</button><button type="button" id="pasteTable">由選取文字／貼上表格</button><button type="button" id="blueText">標記藍色重點</button><button type="button" id="imgAddTop">載入圖檔</button></div><div id="tablelist" class="bar" aria-live="polite"></div><small id="tablehint">按「編輯文字」可直接修改正文與表格內的文字，表格會維持對齊；增刪列、欄請按表格編輯鈕。亦可從 Excel 貼入；藍色重點於 Word 匯出時呈現。</small></div><div id="draftPreview" role="region" aria-label="執行狀況說明（表格對齊預覽）" tabindex="0" hidden></div><div id="draftEdit" role="group" aria-label="執行狀況說明（編輯）" hidden></div><textarea id="draft" maxlength="100000"></textarea>
 <label for="notes">佐證、修正說明與待確認事項</label><textarea id="notes" rows="3" maxlength="25000" placeholder="可填會議日期、文件版號或退回原因，請勿輸入病人個資。"></textarea>
-<section id="imgbox" aria-label="圖檔佐證"><div class="line"><h3>圖檔佐證　<small id="imgCount"></small></h3><div id="imgTools" hidden><button type="button" id="imgAdd" class="primary">載入圖檔</button><input type="file" id="imgPick" accept="image/jpeg,image/png,image/webp" multiple hidden></div></div><small id="imgHint"></small><div id="imgBusy" class="ok" role="status"></div><div id="imgErr" class="warn mt" role="alert"></div><div id="images"></div></section>
+<section id="imgbox" aria-label="圖檔佐證"><div class="line"><h3>圖檔佐證　<small id="imgCount"></small></h3><div id="imgTools" hidden><button type="button" id="imgAdd" class="primary">載入圖檔</button><input type="file" id="imgPick" accept="image/*" multiple hidden></div></div><small id="imgHint"></small><div id="imgBusy" class="ok" role="status"></div><div id="imgErr" class="warn mt" role="alert"></div><div id="images"></div></section>
 <div class="warn mt" id="conflict" hidden><b>有較新的版本。您的草稿仍保留在編輯區。</b><pre id="newer"></pre><p>先比對兩版並自行合併，或放棄自己的修改。</p><div class="bar"><button id="merge">已手動合併，儲存為新版</button><button id="discard">放棄修改，載入雲端版</button></div></div>
 <div class="bar" id="editbar"><small class="grow" id="state" aria-live="polite"></small><button id="save">儲存草稿</button><button id="submit" class="primary">送覆核</button><button id="back" class="amber">退回修訂</button><button id="approve" class="primary">核准完成</button></div>
 <details id="versions"><summary>版本紀錄・最近 100 版</summary><div id="history"></div></details>
@@ -23813,7 +23815,7 @@ $('export').onclick=async()=>{
 const IMG_BUCKET='ckd-images',IMG_MAX=20,IMG_BYTES=20*1024*1024,IMG_SIDE=2000;
 let images=[],imgState='wait',imgJobs=0,imgSig='',imgLoad=0,imgUrls=new Map();
 Object.assign(errMap,{IMAGE_LIMIT:'每條最多 '+IMG_MAX+' 張圖檔。',IMAGE_MISSING:'圖檔已被移除或尚未上傳完成，請按同步。',IMAGE_INVALID:'圖檔資料不正確，請重新載入。',
- img_type:'只能載入 JPG、PNG 或 WebP 圖檔。',img_big:'單張原始圖檔不可超過 20 MB。',img_read:'無法讀取這張圖檔，請另存為 JPG 後再試。',img_denied:'沒有權限或條文已鎖定，圖檔未變更。',img_get:'圖檔讀取失敗，請按同步重試。'});
+ img_type:'這不是圖檔。PDF、Word 或 PowerPoint 的圖請先截圖，再貼上或載入。',img_big:'單張原始圖檔不可超過 20 MB。',img_read:'瀏覽器無法讀取這種圖檔（例如 iPhone 的 HEIC），請另存為 JPG 或截圖後再試。',img_denied:'沒有權限或條文已鎖定，圖檔未變更。',img_get:'圖檔讀取失敗，請按同步重試。',img_bucket:'圖檔儲存區尚未建立，請管理員重新執行資料庫設定。',img_fail:'伺服器未接受這張圖檔。'});
 const imagesOf=code=>images.filter(x=>x.code===code).sort((a,b)=>a.pos-b.pos||a.created.localeCompare(b.created));
 const imgRpc=async(op,p={})=>api('/rest/v1/rpc/ckd_image',{op,p},await token());
 async function imgFile(method,path,body){
@@ -23822,7 +23824,11 @@ async function imgFile(method,path,body){
  try{
   let res;try{res=await fetch(base+'/storage/v1/object/'+(method==='GET'?'authenticated/':'')+IMG_BUCKET+'/'+path,{method,headers,body,signal:c.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'})}
   catch{throw Error(c.signal.aborted?'timeout':navigator.onLine===false?'offline':'network')}
-  if(!res.ok)throw Object.assign(Error(method==='GET'?'img_get':'img_denied'),{http:res.status});
+  if(!res.ok){
+   let why='';try{const x=await res.json();why=String(x?.message||x?.error||'').slice(0,160)}catch{}
+   const denied=[401,403].includes(res.status)||/row-level security|unauthorized|jwt/i.test(why);
+   throw Object.assign(Error(method==='GET'?'img_get':denied?'img_denied':/bucket not found/i.test(why)?'img_bucket':'img_fail'),{http:res.status,why})
+  }
   return method==='GET'?await res.blob():null
  }finally{clearTimeout(t)}
 }
@@ -23840,7 +23846,7 @@ function renderImages(){
  if(!cur)return;
  const arr=imagesOf(cur.code),edit=imgState==='ready'&&can(cur)&&!locked&&!stale,full=arr.length>=IMG_MAX;
  txt('imgCount',arr.length?arr.length+' / '+IMG_MAX+' 張':'');show('imgTools',edit);$('imgAdd').disabled=imgJobs>0||full;
- txt('imgHint',imgState==='off'?'圖檔功能尚未啟用，請管理員先執行資料庫設定。':imgState==='error'?'圖檔清單讀取失敗，請按同步重試。':imgState==='wait'?'讀取圖檔中…':edit?'可一次選多張 JPG、PNG、WebP。上傳前請先遮蔽病人姓名、病歷號等個資。':can(cur)?'':['待覆核','已完成'].includes(cur.stage)?'此條已送覆核或完成，圖檔已鎖定。':'此條圖檔僅供檢視，由章節負責人維護。');
+ txt('imgHint',imgState==='off'?'圖檔功能尚未啟用，請管理員先執行資料庫設定。':imgState==='error'?'圖檔清單讀取失敗，請按同步重試。':imgState==='wait'?'讀取圖檔中…':edit?'按「載入圖檔」選擇（可多選）、把圖檔拖曳到這裡，或截圖後直接貼上（Ctrl+V／⌘V）。上傳前請先遮蔽病人姓名、病歷號等個資。':can(cur)?'':['待覆核','已完成'].includes(cur.stage)?'此條已送覆核或完成，圖檔已鎖定。':'此條圖檔僅供檢視，由章節負責人維護。');
  const box=$('images'),sig=JSON.stringify([cur.code,edit,arr]);
  if(sig===imgSig||(imgSig&&JSON.parse(imgSig)[0]===cur.code&&edit&&box.contains(document.activeElement)&&document.activeElement.tagName==='INPUT'))return;
  imgSig=sig;
@@ -23872,7 +23878,7 @@ async function imgJob(fn,done){
  finally{imgJobs--;await loadImages()}
 }
 async function shrinkImage(file){
- if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('img_type');
+ if(file.type?!file.type.startsWith('image/'):!/\.(jpe?g|png|webp|gif|bmp|heic|heif|avif)$/i.test(file.name))throw Error('img_type');
  if(file.size>IMG_BYTES)throw Error('img_big');
  const src=URL.createObjectURL(file);
  try{
@@ -23885,9 +23891,35 @@ async function shrinkImage(file){
   return {blob,width:c.width,height:c.height}
  }finally{URL.revokeObjectURL(src)}
 }
-$('imgAdd').onclick=()=>$('imgPick').click();
-$('imgPick').onchange=async()=>{
- const files=[...$('imgPick').files];$('imgPick').value='';if(!files.length||!cur||!can(cur)||locked||stale)return;
+// Why the current item cannot take images; empty when it can.
+function imgBlocked(){
+ if(!cur)return '請先選擇條文。';
+ if(!can(cur))return ['待覆核','已完成'].includes(cur.stage)?'此條已送覆核或完成，圖檔已鎖定。請主任退回修訂後再載入。':'此條不是您負責的條文，請按「我可編輯」選擇條文。';
+ if(stale)return '此條有較新的版本，請先處理版本差異再載入圖檔。';
+ if(imgState==='off')return '圖檔功能尚未啟用，請管理員先執行資料庫設定。';
+ if(imgState!=='ready')return '圖檔清單尚未讀取完成，請按「同步」後再試。';
+ if(locked||imgJobs)return '正在儲存或處理圖檔，請稍候再試。';
+ if(imagesOf(cur.code).length>=IMG_MAX)return errMap.IMAGE_LIMIT;
+ return ''
+}
+function pickImages(){const why=imgBlocked();if(why)return toast(why);$('imgPick').click()}
+$('imgAdd').onclick=pickImages;$('imgAddTop').onclick=pickImages;
+$('imgPick').onchange=()=>{const files=[...$('imgPick').files];$('imgPick').value='';addImages(files)};
+$('article').addEventListener('paste',e=>{
+ // Excel and Word also put a picture on the clipboard; text wins there.
+ const files=[...(e.clipboardData?.files||[])].filter(f=>f.type.startsWith('image/'));
+ if(!files.length||e.clipboardData.getData('text/plain').trim())return;
+ e.preventDefault();addImages(files)
+});
+document.addEventListener('paste',e=>{if(e.target===document.body&&cur&&!document.querySelector('dialog[open]')){const files=[...(e.clipboardData?.files||[])].filter(f=>f.type.startsWith('image/'));if(files.length)addImages(files)}});
+const hasFiles=e=>[...(e.dataTransfer?.types||[])].includes('Files');
+for(const k of ['dragover','drop'])document.addEventListener(k,e=>{if(hasFiles(e))e.preventDefault()});
+$('article').addEventListener('dragover',e=>{if(hasFiles(e))$('imgbox').classList.add('drop')});
+$('article').addEventListener('dragleave',e=>{if(!$('article').contains(e.relatedTarget))$('imgbox').classList.remove('drop')});
+$('article').addEventListener('drop',e=>{$('imgbox').classList.remove('drop');if(hasFiles(e))addImages([...e.dataTransfer.files])});
+async function addImages(files){
+ if(!files.length)return;const why=imgBlocked();if(why)return toast(why);
+ $('imgbox').scrollIntoView({block:'center',behavior:'smooth'});
  const code=cur.code,failed=[];let ok=0;
  await imgJob(async()=>{
   for(const [i,file] of files.entries()){
@@ -23897,7 +23929,7 @@ $('imgPick').onchange=async()=>{
     await imgFile('POST',path,blob);
     try{await imgRpc('add',{id,code,width,height,caption:''})}catch(e){if(!['timeout','network','offline'].includes(e.message))await imgFile('DELETE',path).catch(()=>{});throw e}
     ok++
-   }catch(e){failed.push(file.name+'：'+msg(e));if(e.message==='IMAGE_LIMIT')break}
+   }catch(e){failed.push(file.name+'：'+msg(e)+(e.why?'［'+e.why+'］':''));if(e.message==='IMAGE_LIMIT')break}
   }
  });
  txt('imgBusy','');if(ok)toast('已載入 '+ok+' 張圖檔'+(cur?.code===code?'':'至 '+code));if(failed.length)txt('imgErr',failed.join('\n'))
