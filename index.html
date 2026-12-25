@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://pahnkmnuvqmjygkfbyut.supabase.co; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
-<meta name="robots" content="noindex, nofollow, noarchive"><title>CKD 自評協作室｜團隊版 v7</title>
+<meta name="robots" content="noindex, nofollow, noarchive"><title>CKD 自評協作室｜團隊版 v7.1</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f6f6;color:#18374a;font:16px/1.65 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}header,.bar,.line,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#123344;color:white;padding:16px max(4vw,18px)}header b{font-size:20px}header span{font-size:14px;color:#c0e7e2}.logo{letter-spacing:2px;padding:3px 10px;border:1px solid #74bcb5;border-radius:9px}.grow{flex:1}main{max-width:1550px;margin:0 auto;padding:22px 3.5vw}.card,dialog{padding:22px;background:white;border:1px solid #d7e3e4;border-radius:16px;box-shadow:0 4px 15px #163c4407}dialog{width:min(94%,700px);max-height:87vh;color:inherit}dialog::backdrop{background:#112f41aa}h1,h2,h3,p{margin:0 0 12px}h1{font-size:27px;line-height:1.4}h2{font-size:21px}h3{font-size:16px}small,.sub,footer{font-size:14px;color:#526d7b}.start{display:grid;grid-template-columns:1.1fr 1fr;gap:5%;align-items:center;max-width:900px;margin:8vh auto}.start h1{font-size:clamp(28px,3vw,38px)}.kicker{font-weight:700;letter-spacing:1px;color:#08776c;font-size:14px;margin-bottom:12px}.prompt,.warn{background:#fff4db;color:#814209;padding:12px 15px;border-radius:9px}.ok{color:#067363}.warn:empty{display:none}
 input,button,textarea,select{font:inherit;font-size:15px;line-height:1.55;border-radius:8px;border:1px solid #bfd0d3;background:white;color:inherit;padding:9px 11px;max-width:100%}button,summary{cursor:pointer;font-weight:600}button:hover{background:#ecf8f6;border-color:#338d84}button:disabled{opacity:.55;cursor:default}button.primary{background:#076e65;border-color:#076e65;color:white}button.primary:hover{background:#09574f}button.amber{color:#88420b;border-color:#d5a26e}label{display:block;font-weight:600;margin:12px 0 5px}input,textarea,form button{width:100%}textarea{font-size:16px;line-height:1.85;resize:vertical;padding:13px;display:block}textarea:read-only,input:read-only{background:#f3f7f7}form button,.mt{margin-top:14px}.line{justify-content:space-between}.grid{display:grid;grid-template-columns:minmax(280px,29%) minmax(0,1fr);gap:18px;align-items:start}.grid>aside{padding:14px;position:sticky;top:10px}.metric{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-bottom:18px;padding:13px 20px}.metric strong{font-size:24px;color:#08766c;font-variant-numeric:tabular-nums}progress{width:130px;accent-color:#078178}#list{overflow:auto;max-height:calc(100vh - 295px);min-height:180px}#list button{display:block;text-align:left;width:100%;border:1px solid transparent;border-bottom-color:#e4eded;border-radius:6px;padding:11px}#list button.active{background:#e3f5f0;border-color:#5aafa6}.tag{background:#e2f2ef;color:#08655c;font-size:13px;font-weight:650;border-radius:6px;padding:3px 8px}.p1{background:#ffebdf;color:#a44413}.p2{background:#fff1c9;color:#76510a}.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.cols>*{min-width:0}.panel{background:#f0f7f6;border-left:4px solid #289387;border-radius:5px;padding:14px;margin:14px 0}.pre,pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}pre{max-height:42vh;overflow:auto;margin:8px 0;padding:10px;background:#f4f7f8}details{border-top:1px solid #deeaeb;padding:12px 0}summary{color:#175968}#notes{min-height:90px}#draft{min-height:340px}#editbar{position:sticky;bottom:0;padding:10px 0;background:#fff;z-index:1;border-top:1px solid #dce7e7;margin:12px 0}footer{padding:14px 0}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#163e4c;color:white;border-radius:10px;padding:10px 20px;z-index:5;max-width:90vw}#toast:empty,[hidden]{display:none!important}.msg{padding:10px 0;border-bottom:1px solid #e1ebed;overflow-wrap:anywhere}.msg p{margin:4px 0}.break{overflow-wrap:anywhere}a{color:#00675e}
@@ -39,6 +39,17 @@ input,button,textarea,select{font:inherit;font-size:15px;line-height:1.55;border
 #presentDraft{background:#123344;color:white;border-color:#123344;font-size:14px;padding:6px 12px}
 #presentDraft:hover{background:#214c60}
 @media(max-width:600px){#presentBar{padding:10px 12px;gap:8px}#presentHeading{font-size:17px}#closePresent{font-size:14px;padding:7px 10px}#presentBody{padding:16px;font-size:18px}#presentBody .draft-table th,#presentBody .draft-table td{padding:9px;min-width:70px}}
+/* v7.1 aligned editing: tables stay in a grid while the surrounding text is edited. */
+#draftEdit{border:2px solid #2f8f86;border-radius:8px;padding:12px;background:white;min-height:200px;max-height:64vh;overflow:auto;font-size:16px;line-height:1.85}
+.grow-box{position:relative;overflow-wrap:anywhere}
+.grow-box::after{content:attr(data-v) " ";display:block;white-space:pre-wrap;visibility:hidden;tab-size:4}
+.grow-box textarea{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:4px;resize:none;overflow:hidden;background:transparent;font:inherit;line-height:inherit;text-align:inherit;overflow-wrap:anywhere;tab-size:4}
+.grow-box textarea:focus{outline:2px solid #2f8f86;outline-offset:-1px;background:#fbfffe}
+.seg-text.grow-box::after,.seg-text textarea{padding:3px 6px}
+#draftEdit .draft-table th,#draftEdit .draft-table td{padding:0}
+#draftEdit .draft-table .grow-box::after,#draftEdit .draft-table textarea{padding:9px 11px}
+#draftEdit .draft-table .num .grow-box{white-space:pre-wrap}
+#draftEdit .draft-table textarea:read-only{background:transparent}
 /* v7 image evidence */
 #imgbox{border:1px solid #d7e3e4;border-radius:9px;background:#f4faf9;padding:12px;margin:14px 0}#imgbox h3{margin:0}#imgErr{white-space:pre-wrap}
 #images{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}#images:not(:empty){margin-top:12px}#images figure{margin:0;padding:9px;background:white;border:1px solid #d7e3e4;border-radius:9px;min-width:0}
@@ -46,7 +57,7 @@ input,button,textarea,select{font:inherit;font-size:15px;line-height:1.55;border
 #images figcaption{display:grid;gap:6px;margin-top:8px;overflow-wrap:anywhere}#images figcaption .bar button{font-size:14px;padding:6px 10px}
 #imgView{width:96%;max-width:1400px;max-height:96vh;padding:14px}#imgView h2{font-size:18px;margin:0;overflow-wrap:anywhere;flex:1;min-width:0}#imgLarge{display:block;max-width:100%;max-height:calc(96vh - 100px);margin:10px auto 0}
 </style></head><body>
-<header><b class="logo">CKD</b><b>自評協作室</b><span>團隊版</span><span id="ckd-release" style="display:inline-block;white-space:nowrap;font-size:0.9rem;font-weight:650;color:#103b43;background:#ceeee8;border-radius:0.35rem;padding:0.12rem 0.55rem">系統版本 v7</span><span class="grow"></span><span id="who"></span><button id="logout" hidden style="color:#153444">登出</button></header>
+<header><b class="logo">CKD</b><b>自評協作室</b><span>團隊版</span><span id="ckd-release" style="display:inline-block;white-space:nowrap;font-size:0.9rem;font-weight:650;color:#103b43;background:#ceeee8;border-radius:0.35rem;padding:0.12rem 0.55rem">系統版本 v7.1</span><span class="grow"></span><span id="who"></span><button id="logout" hidden style="color:#153444">登出</button></header>
 <main>
 <section id="start" class="start"><div><div class="kicker">慢性腎臟病 ・ 疾病照護品質認證</div><h1>自評修訂與改善追蹤</h1><p>依章節負責人分工，對照查核建議修訂內文與佐證，負責人完成後按「送覆核」，經主任核准才列為已完成。團隊可閱讀各條最新版本並留言。</p><p class="sub">115 年 12 月 13 日底稿　／　3 章 39 條<br>需連線使用。關閉網頁後需重新登入。</p><p class="prompt" id="private" hidden>本檔內含院內底稿，僅供管理員保管。請另發團隊版給已授權人員。</p></div>
 <form class="card" id="login"><h2>登入工作表</h2><p class="sub">請使用原有 CKD 自評協作帳號與密碼登入，不必重新註冊。</p><p class="warn" id="embed" hidden>目前在內嵌視窗中，連線可能受限。若無法登入，請用 Safari 或 Chrome 直接開啟本網頁。</p><label for="email">電子信箱</label><input type="email" id="email" autocomplete="username" required><label for="pass">工作表密碼</label><input type="password" id="pass" required autocomplete="current-password"><button class="primary" id="go">登入</button><div class="warn mt" id="autherr" role="alert"></div><button type="button" id="probe">測試連線（免輸入密碼）</button><div id="result" class="sub mt" role="status" aria-live="polite"></div><details class="mt" id="first" hidden><summary>首次設定管理員帳號</summary><p>在 <a class="dash" target="_blank" rel="noreferrer">Supabase 使用者管理</a> 點 Add user → Create new user，使用指定管理信箱，自訂密碼並確認 Auto Confirm User 已勾選。建立後回到本頁登入。</p></details></form></section>
@@ -67,7 +78,7 @@ input,button,textarea,select{font:inherit;font-size:15px;line-height:1.55;border
 <div class="panel"><b>查核發現</b><p id="note" class="pre"></p><b class="ok">修正建議</b><div id="action" class="pre"></div></div>
 <details id="origin"><summary id="sourceTitle"></summary><pre id="body"></pre></details>
 <div class="line"><label for="draft">執行狀況說明</label><div class="bar"><small id="letters"></small><label style="margin:0" for="grade">自評</label><select id="grade"><option>完全符合</option><option>部分符合</option><option>不符合</option><option>待評定</option></select></div></div>
-<div class="line"><small>停止輸入 2 秒自動存檔，送覆核前請確認已儲存。</small><strong id="quick" class="ok" aria-live="polite"></strong></div><div class="table-tools" id="tabletools"><div class="bar"><button type="button" id="presentDraft" aria-haspopup="dialog">全螢幕展示</button><button type="button" id="draftMode" class="primary" aria-controls="draft draftPreview">編輯文字</button><button type="button" id="newTable">新增表格</button><button type="button" id="pasteTable">由選取文字／貼上表格</button><button type="button" id="blueText">標記藍色重點</button></div><div id="tablelist" class="bar" aria-live="polite"></div><small id="tablehint">表格預覽會對齊欄位。修改正文請按「編輯文字」，修改表格請按表格編輯鈕。亦可從 Excel 貼入；藍色重點於 Word 匯出時呈現。</small></div><div id="draftPreview" role="region" aria-label="執行狀況說明（表格對齊預覽）" tabindex="0" hidden></div><textarea id="draft" maxlength="100000"></textarea>
+<div class="line"><small>停止輸入 2 秒自動存檔，送覆核前請確認已儲存。</small><strong id="quick" class="ok" aria-live="polite"></strong></div><div class="table-tools" id="tabletools"><div class="bar"><button type="button" id="presentDraft" aria-haspopup="dialog">全螢幕展示</button><button type="button" id="draftMode" class="primary" aria-controls="draft draftPreview draftEdit">編輯文字</button><button type="button" id="newTable">新增表格</button><button type="button" id="pasteTable">由選取文字／貼上表格</button><button type="button" id="blueText">標記藍色重點</button></div><div id="tablelist" class="bar" aria-live="polite"></div><small id="tablehint">按「編輯文字」可直接修改正文與表格內的文字，表格會維持對齊；增刪列、欄請按表格編輯鈕。亦可從 Excel 貼入；藍色重點於 Word 匯出時呈現。</small></div><div id="draftPreview" role="region" aria-label="執行狀況說明（表格對齊預覽）" tabindex="0" hidden></div><div id="draftEdit" role="group" aria-label="執行狀況說明（編輯）" hidden></div><textarea id="draft" maxlength="100000"></textarea>
 <label for="notes">佐證、修正說明與待確認事項</label><textarea id="notes" rows="3" maxlength="25000" placeholder="可填會議日期、文件版號或退回原因，請勿輸入病人個資。"></textarea>
 <section id="imgbox" aria-label="圖檔佐證"><div class="line"><h3>圖檔佐證　<small id="imgCount"></small></h3><div id="imgTools" hidden><button type="button" id="imgAdd" class="primary">載入圖檔</button><input type="file" id="imgPick" accept="image/jpeg,image/png,image/webp" multiple hidden></div></div><small id="imgHint"></small><div id="imgBusy" class="ok" role="status"></div><div id="imgErr" class="warn mt" role="alert"></div><div id="images"></div></section>
 <div class="warn mt" id="conflict" hidden><b>有較新的版本。您的草稿仍保留在編輯區。</b><pre id="newer"></pre><p>先比對兩版並自行合併，或放棄自己的修改。</p><div class="bar"><button id="merge">已手動合併，儲存為新版</button><button id="discard">放棄修改，載入雲端版</button></div></div>
@@ -23439,12 +23450,99 @@ function renderDraftPreview(value,tables,enabled){
  renderDraftContent(root,value,tables,enabled);
  draftPreviewCache={value,enabled,code:cur?.code};root.scrollTop=oldTop;
 }
+// Aligned editor. #draft remains the single source of truth; untouched pieces are written back byte for byte.
+let segs=null,draftSel=null,lastField=null;
+function tableText(rows,kind){
+ if(kind==='tsv'&&!rows.some(r=>r.some(v=>/[\t\n]/.test(v)))){
+  const t=rows.map(r=>r.join('\t')).join('\n'),f=findTables(t,'');
+  if(f.length===1&&f[0].start===0&&f[0].end===t.length&&JSON.stringify(f[0].rows)===JSON.stringify(rows))return t
+ }
+ return pipeText(rows)
+}
+function composeSegs(){
+ let out='',prev=null;
+ for(const p of segs.parts){
+  let t=p.raw;
+  if(p.changed)t=p.rows?tableText(p.rows,p.kind):p.body===''&&(p.first||p.last)?'':(p.pre?'\n':'')+p.body+(p.post?'\n':'');
+  if(prev&&(p.changed||prev.changed)&&out&&t&&!out.endsWith('\n')&&!t.startsWith('\n'))t='\n'+t;
+  p.out=t;p.at=out.length+(p.pre&&t.startsWith('\n')?1:0);out+=t;if(t)prev=p
+ }
+ return out
+}
+function segInput(p,read){
+ return ()=>{
+  const d=$('draft');if(!segs||d.readOnly||d.value!==segs.value)return refreshTableList();
+  read();p.changed=true;const v=composeSegs();
+  if(v.length>100000){toast('草稿已超過字數限制，請減少內容。');segs=null;return renderSegs()}
+  d.value=segs.value=v;d.oninput()
+ }
+}
+function growBox(value,label,cls,onvalue){
+ const box=el('div','','grow-box '+cls),ta=el('textarea');box.dataset.v=value;ta.value=value;ta.rows=1;ta.setAttribute('aria-label',label);ta.readOnly=$('draft').readOnly;
+ ta.addEventListener('input',()=>{box.dataset.v=ta.value;onvalue(ta.value)});ta.addEventListener('focus',()=>{lastField=ta;draftSel=null});box.append(ta);return [box,ta]
+}
+function renderSegs(){
+ const d=$('draft'),value=d.value,root=$('draftEdit');
+ if(segs&&segs.value===value&&segs.code===cur.code){for(const t of root.querySelectorAll('textarea'))t.readOnly=d.readOnly;return}
+ const tables=findTables(value,cur.code),top=segs?.code===cur.code?root.scrollTop:0;segs=null;draftSel=null;lastField=null;root.replaceChildren();
+ show('draftEdit',tables.length);show('draft',!tables.length);if(!tables.length)return;
+ const parts=[];let at=0;
+ const text=(raw,first,last)=>{
+  const pre=!first&&raw.startsWith('\n'),rest=pre?raw.slice(1):raw,post=!last&&rest.endsWith('\n');
+  parts.push({raw,body:post?rest.slice(0,-1):rest,pre:!first,post:!last,first,last})
+ };
+ tables.forEach((t,i)=>{text(value.slice(at,t.start),i===0,false);parts.push({raw:value.slice(t.start,t.end),rows:t.rows.map(r=>r.slice()),kind:t.kind,index:i});at=t.end});
+ text(value.slice(at),false,true);
+ segs={value,code:cur.code,parts};composeSegs();
+ for(const p of parts){
+  if(!p.rows){
+   const [box,ta]=growBox(p.body,'正文','seg-text',v=>{p.body=v;p.input()});p.input=segInput(p,()=>{});
+   const mark=()=>{if(document.activeElement===ta)draftSel=[p.at+ta.selectionStart,p.at+ta.selectionEnd]};
+   for(const k of ['select','keyup','mouseup','input','focus'])ta.addEventListener(k,mark);
+   // A mouse selection can finish outside the field.
+   ta.addEventListener('blur',()=>{draftSel=[p.at+ta.selectionStart,p.at+ta.selectionEnd]});
+   ta.addEventListener('paste',()=>setTimeout(()=>{if(segs&&findTables($('draft').value,cur.code).length!==segs.parts.filter(x=>x.rows).length){segs=null;refreshTableList()}},0));
+   root.append(box);continue
+  }
+  const wrap=el('div','','draft-table-wrap'),table=el('table','','draft-table'),head=el('thead'),body=el('tbody'),numeric=numericTableColumns(p.rows);
+  table.setAttribute('aria-label','執行狀況說明表格 '+(p.index+1));p.input=segInput(p,()=>{});
+  p.rows.forEach((row,r)=>{
+   const tr=el('tr');
+   row.forEach((v,c)=>{
+    const cell=el(r?'td':'th','',numeric[c]?'num':'');if(!r)cell.setAttribute('scope','col');
+    const [box,ta]=growBox(v,(r?'第 '+r+' 列':'表頭')+'，第 '+(c+1)+' 欄','',x=>{p.rows[r][c]=x;p.input()});
+    ta.addEventListener('blur',()=>{draftSel=null});cell.append(box);tr.append(cell)
+   });
+   (r?body:head).append(tr)
+  });
+  table.append(head,body);wrap.append(table);
+  if(!d.readOnly){
+   const b=el('button','刪除此表格','draft-table-edit');b.type='button';
+   b.onclick=()=>{
+    if(!segs||d.readOnly||locked||stale||d.value!==segs.value||!confirm('確定刪除整張表格及其內容？原版本仍可在「版本紀錄」查閱。'))return;
+    const i=segs.parts.indexOf(p),v=segs.parts.slice(0,i).map(x=>x.out).join('')+segs.parts.slice(i+1).map(x=>x.out).join('').replace(/^\n/,'');
+    d.value=v;segs=null;d.oninput();refreshTableList()
+   };wrap.append(b)
+  }
+  root.append(wrap)
+ }
+ root.scrollTop=top
+}
+const segMode=()=>!draftPreviewMode&&!$('draftEdit').hidden;
+// Where a new table goes: current text selection, or the end of the draft.
+function draftRange(){
+ const d=$('draft');if(draftPreviewMode)return [d.value.length,d.value.length];
+ return segMode()?draftSel||[d.value.length,d.value.length]:[d.selectionStart,d.selectionEnd]
+}
+$('draftEdit').addEventListener('compositionstart',()=>$('draft').oncompositionstart());
+$('draftEdit').addEventListener('compositionend',()=>$('draft').oncompositionend());
 function setDraftPreview(mode,focus=false){
- draftPreviewMode=!!mode;show('draftPreview',draftPreviewMode);show('draft',!draftPreviewMode);
+ draftPreviewMode=!!mode;show('draftPreview',draftPreviewMode);
+ if(draftPreviewMode||!cur){show('draft',!draftPreviewMode);show('draftEdit',false);segs=null}else{segs=null;renderSegs()}
  txt('draftMode',draftPreviewMode?(can(cur)?'編輯文字':'查看原始文字'):'表格對齊預覽');
  $('draftMode').setAttribute('aria-pressed',String(draftPreviewMode));
  if(draftPreviewMode&&cur)renderDraftPreview($('draft').value,findTables($('draft').value,cur.code),can(cur)&&!locked&&!stale&&!$('draft').readOnly);
- if(focus&&!mode)$('draft').focus();
+ if(focus&&!mode)(segMode()?$('draftEdit').querySelector('textarea'):$('draft')).focus({preventScroll:true});
 }
 $('draftMode').onclick=()=>{if(cur)setDraftPreview(!draftPreviewMode,true)};
 function refreshTableList(){
@@ -23453,7 +23551,7 @@ function refreshTableList(){
  for(const id of ['newTable','pasteTable','blueText'])$(id).disabled=!enabled;
  const box=$('tablelist');box.replaceChildren();
  const tables=findTables($('draft').value,cur.code);
- if(draftPreviewMode){txt('draftMode',can(cur)?'編輯文字':'查看原始文字');renderDraftPreview($('draft').value,tables,enabled)}
+ if(draftPreviewMode){txt('draftMode',can(cur)?'編輯文字':'查看原始文字');renderDraftPreview($('draft').value,tables,enabled)}else renderSegs();
  for(const [i,t] of tables.entries()){
   const button=el('button',(enabled?'編輯':'查看')+'表格 '+(i+1)+'（'+t.rows.length+' 列 × '+t.rows[0].length+' 欄）');
   button.type='button';button.onclick=()=>startTable(t,enabled);box.append(button)
@@ -23498,7 +23596,7 @@ function scheduleTableList(){clearTimeout(tableRefreshTimer);tableRefreshTimer=s
 function tableError(msg){txt('tableError',msg||'')}
 function startTable(t,edit,importMode=false){
  if(!cur)return;const draft=$('draft'),value=draft.value;
- const start=t?t.start:draftPreviewMode?value.length:draft.selectionStart,end=t?t.end:draftPreviewMode?value.length:draft.selectionEnd;
+ const range=draftRange(),start=t?t.start:range[0],end=t?t.end:range[1];
  tableSession={code:cur.code,before:value,start,end,rows:t?t.rows.map(r=>r.slice()):[['欄位一','欄位二'],['','']],edit:!!edit,existing:!!t,changed:false};
  txt('tableDialogTitle',edit?(t?'編輯表格':'新增／匯入表格'):'查看表格');txt('tableDialogDesc',edit?'修改表格後請按「套用至草稿」，再確認儲存成功。表格與原文一起保留版本。':'此條文目前唯讀，表格僅供查看。');
  $('tableCaption').value='';$('tablePasteText').value=importMode?value.slice(start,end):'';show('tableImport',importMode);show('tableEditor',!importMode);show('newCaptionWrap',!t&&edit);show('tableActions',edit);show('applyTable',edit);tableError('');if(!importMode)drawGrid();$('tableDialog').showModal()
@@ -23510,11 +23608,11 @@ $('tableDialog').addEventListener('close',()=>{tableSession=null;refreshTableLis
 $('newTable').onclick=()=>startTable(null,true,false);
 $('pasteTable').onclick=()=>startTable(null,true,true);
 $('blueText').onclick=()=>{
- const d=$('draft'),start=d.selectionStart,end=d.selectionEnd;if(!can(cur)||d.readOnly||locked||stale)return;
+ const seg=segMode(),d=seg?lastField:$('draft');if(!can(cur)||$('draft').readOnly||locked||stale)return;
  if(draftPreviewMode){setDraftPreview(false,true);return toast('請先選取要標記的文字，再按標記藍色重點。')}
- if(start===end)return toast('請先選取要標記的文字。');
+ const start=d?.selectionStart,end=d?.selectionEnd;if(!d||start===end)return toast('請先選取要標記的文字。');
  const selection=d.value.slice(start,end);if(selection.includes('\n'))return toast('每次請選取同一段落的重點文字。');
- d.setRangeText('=='+selection+'==',start,end,'select');d.oninput();d.focus()
+ d.setRangeText('=='+selection+'==',start,end,'select');if(seg)d.dispatchEvent(new Event('input'));else d.oninput();d.focus()
 };
 $('parseTable').onclick=()=>{try{
  tableSession.rows=parsePastedTable($('tablePasteText').value);tableSession.changed=true;show('tableImport',false);show('tableEditor',true);drawGrid();tableError('')
