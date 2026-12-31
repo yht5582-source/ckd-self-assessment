@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://pahnkmnuvqmjygkfbyut.supabase.co; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CKD 自評協作室｜密碼復原 v7.3.2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f6;color:#18374a;font:16px/1.65 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#123344;color:#fff;padding:16px max(4vw,18px)}header b{font-size:20px}header span{font-size:14px;color:#c0e7e2}main{max-width:640px;margin:5vh auto;padding:18px}a{color:#076e65;font-weight:650}h1{font-size:27px;line-height:1.4;margin:0 0 12px}p{margin:0 0 14px}.card{padding:24px;background:#fff;border:1px solid #d7e3e4;border-radius:16px;box-shadow:0 4px 15px #163c4407}label{display:block;font-weight:650;margin:14px 0 5px}input,button{font:inherit;width:100%;border:1px solid #bfd0d3;border-radius:8px;padding:12px;background:#fff;color:inherit}button{cursor:pointer;font-weight:650;margin-top:16px;min-height:48px;background:#076e65;color:#fff;border-color:#076e65}button:disabled{opacity:.55;cursor:default}.tip{font-size:14px;color:#526d7b}.status{padding:12px 14px;background:#eef8f5;border-radius:8px;color:#075b53;white-space:pre-line}.status:empty{display:none}.status.error{background:#fff4db;color:#814209}[hidden]{display:none!important}.back{display:inline-block;margin-top:18px}.step{color:#08776c;font-size:14px;font-weight:700;letter-spacing:.04em}@media(max-width:460px){main{padding:12px;margin:12px auto}.card{padding:18px}h1{font-size:24px}}
+</style>
+<script>
+'use strict';
+// Capture only the PKCE callback parameters, then immediately remove them from the address bar.
+// No tokens, passwords, or authorisation codes are stored in browser storage or written to a log.
+const recoveryCallback = (() => {
+  const u = new URL(location.href), q = u.searchParams, h = new URLSearchParams(u.hash.slice(1));
+  const result = { code:q.get('code'), error:!!(q.get('error')||q.get('error_code')||h.get('error')||h.get('error_code')),
+    unexpected:!!(h.has('access_token')||h.has('refresh_token')||q.has('access_token')||q.has('token_hash')) };
+  if(u.search||u.hash) history.replaceState(null,'',u.pathname);
+  return result;
+})();
+</script>
+</head>
+<body>
+<header><b>CKD 自評協作室</b><span>密碼復原 v7.3.2</span></header>
+<main>
+<section class="card" aria-labelledby="heading">
+<p class="step" id="step">步驟 1：提出復原申請</p>
+<h1 id="heading">忘記工作表密碼？</h1>
+<p id="intro">輸入原本的協作室信箱。請勿另行註冊；復原原帳號不會更改條文負責人、編輯權限或歷史資料。</p>
+<form id="requestForm" hidden>
+<label for="email">原帳號電子信箱</label>
+<input id="email" type="email" autocomplete="email" required maxlength="254">
+<p class="tip" style="margin-top:8px">復原連結須在提出申請的同一個瀏覽器及裝置中開啟。請先確認能收取原信箱郵件；若郵件 App 使用不同瀏覽器，請先複製連結到原瀏覽器再開啟。</p>
+<button id="send" type="submit">申請密碼復原連結</button>
+</form>
+<form id="passwordForm" hidden>
+<p class="tip" id="identity"></p>
+<label for="password">新密碼（至少 12 個字元）</label>
+<input id="password" type="password" autocomplete="new-password" required minlength="12" maxlength="72">
+<label for="confirm">再次輸入新密碼</label>
+<input id="confirm" type="password" autocomplete="new-password" required minlength="12" maxlength="72">
+<button id="update" type="submit">儲存新密碼</button>
+</form>
+<div id="status" role="status" aria-live="polite" class="status"></div>
+<p class="tip" style="margin-top:16px">不會顯示或寄送您的密碼，也不會建立新帳號。若信件未送達、連結過期或無法開啟，請聯絡協作室管理員。</p>
+<a class="back" id="back" href="./">返回登入工作表</a>
+</section>
+</main>
+<script>
+'use strict';
+(() => {
+const BASE="https://pahnkmnuvqmjygkfbyut.supabase.co", PUBLIC_KEY="sb_publishable_75JuuL5U6dm6eGjiwmdJKg_Ud8KegR-", PAGE='https://yht5582-source.github.io/ckd-self-assessment/recovery.html';
+const STORE='ckd-recovery-pkce-v732', TTL=60*60*1000;
+const $=id=>document.getElementById(id);
+const show=(id,visible)=>{$(id).hidden=!visible};
+const status=(message,error=false)=>{$('status').textContent=message;$('status').className='status'+(error?' error':'')};
+let token=null, busy=false;
+const official=location.origin==='https://yht5582-source.github.io'&&location.pathname==='/ckd-self-assessment/recovery.html'&&window.self===window.top;
+const encode=bytes=>btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+function discardVerifier(){try{localStorage.removeItem(STORE)}catch{}}
+function readVerifier(){
+  try{const v=JSON.parse(localStorage.getItem(STORE)||'null');return v&&typeof v.verifier==='string'&&/^[A-Za-z0-9_-]{43,128}$/.test(v.verifier)&&Number.isFinite(v.at)&&Date.now()>=v.at&&Date.now()-v.at<TTL?v.verifier:null}catch{return null}
+}
+async function api(path,method,body,accessToken){
+  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),15000);
+  try{
+    const headers={apikey:PUBLIC_KEY};if(body!==undefined)headers['Content-Type']='application/json';if(accessToken)headers.Authorization='Bearer '+accessToken;
+    const response=await fetch(BASE+'/auth/v1'+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),signal:controller.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
+    const data=response.status===204?{}:await response.json().catch(()=>({}));
+    if(!response.ok)throw Object.assign(Error('auth_error'),{code:data.error_code||'',http:response.status});
+    return data;
+  }finally{clearTimeout(timer)}
+}
+function resetFields(){$('passwordForm').reset();token=null;show('passwordForm',false)}
+function requestMode(message='',error=false){
+  resetFields();$('step').textContent='步驟 1：提出復原申請';$('heading').textContent='忘記工作表密碼？';$('intro').textContent='輸入原本的協作室信箱。不必重新註冊。';show('requestForm',true);status(message,error)
+}
+function errorText(e){
+  if(e?.http===429)return '請求過於頻繁，請稍候再試。';
+  if(e?.name==='AbortError'||e?.name==='TypeError')return '暫時無法確認連線結果，請稍後再試或聯絡管理員。';
+  return '目前無法完成請求。請核對原信箱或聯絡管理員；不要另行註冊。';
+}
+$('requestForm').onsubmit=async e=>{
+  e.preventDefault();if(busy||!official)return;
+  const email=$('email').value.trim();if(!email||!$('email').validity.valid)return;
+  busy=true;$('send').disabled=true;status('正在向驗證服務提出申請…');
+  let stored=false, verifier;
+  try{
+    verifier=encode(crypto.getRandomValues(new Uint8Array(32)));
+    const challenge=encode(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))));
+    localStorage.setItem(STORE,JSON.stringify({verifier,at:Date.now()}));stored=true;
+    if(readVerifier()!==verifier)throw Error('storage');
+    await api('/recover?redirect_to='+encodeURIComponent(PAGE),'POST',{email,code_challenge:challenge,code_challenge_method:'s256'});
+    $('email').value='';status('申請已受理。若帳號符合復原條件且寄信服務正常，原信箱將收到復原連結（此訊息不代表郵件已送達）。請使用同一個瀏覽器開啟連結。若未收到，請檢查垃圾郵件或聯絡管理員。');
+  }catch(err){
+    // A timed-out request may still have been accepted; retain its verifier for a valid incoming email.
+    if(stored&&err?.http&&readVerifier()===verifier)discardVerifier();
+    status(errorText(err),true);
+  }finally{busy=false;$('send').disabled=false}
+};
+async function receive(){
+  const cb=recoveryCallback;
+  if(cb.error||cb.unexpected){discardVerifier();requestMode('復原連結已失效或格式不受支援。請在本頁重新申請。',true);return}
+  if(!cb.code){requestMode();return}
+  show('requestForm',false);$('step').textContent='正在驗證復原連結';status('正在驗證，請勿關閉此頁…');
+  const verifier=readVerifier();discardVerifier();
+  if(!verifier){requestMode('未找到有效的復原申請。請在原瀏覽器重新申請連結，並使用同一個瀏覽器開啟。',true);return}
+  try{
+    const data=await api('/token?grant_type=pkce','POST',{auth_code:cb.code,code_verifier:verifier});
+    cb.code=null;
+    if(!data?.access_token||typeof data.access_token!=='string')throw Error('invalid_session');
+    token=data.access_token;
+    const user=await api('/user','GET',undefined,token);
+    if(!user?.id||typeof user.email!=='string')throw Error('invalid_user');
+    const parts=user.email.split('@'), name=parts[0]||'';
+    $('identity').textContent='已驗證原帳號：'+name.slice(0,2)+'***@'+(parts[1]||'');
+    $('step').textContent='步驟 2：設定新密碼';$('heading').textContent='設定新的工作表密碼';$('intro').textContent='請設定僅本人知道的密碼。完成後須使用原帳號與新密碼重新登入。';show('passwordForm',true);status('復原連結已驗證。');
+  }catch{cb.code=null;resetFields();requestMode('復原連結無效、已使用或過期。請重新申請。',true)}
+}
+$('passwordForm').onsubmit=async e=>{
+  e.preventDefault();if(busy||!token||!official)return;
+  const pw=$('password').value, confirm=$('confirm').value;
+  if(pw!==confirm){status('兩次輸入的密碼不一致。',true);return}
+  if(pw.length<12||new TextEncoder().encode(pw).length>72){status('密碼至少 12 個字元且不可超過 72 位元組。',true);return}
+  busy=true;$('update').disabled=true;status('正在儲存新密碼…');
+  try{
+    const result=await api('/user','PUT',{password:pw},token);
+    if(!result?.id)throw Error('invalid_reply');
+    const used=token;resetFields();discardVerifier();
+    // Clear this recovery session; never navigate to the workspace with an authenticated session.
+    let signedOut=true;try{await api('/logout?scope=local','POST',{},used)}catch{signedOut=false}
+    $('step').textContent='步驟 3：復原完成';$('heading').textContent='新密碼已設定';$('intro').textContent='請返回協作室，使用原帳號及新密碼登入。';status(signedOut?'密碼更新成功。請重新登入。':'密碼更新成功；此頁復原憑證已清除，未能確認伺服器登出結果。請關閉此頁後重新登入。');show('requestForm',false)
+  }catch(err){
+    $('passwordForm').reset();
+    if(err?.http===401||['session_not_found','session_expired'].includes(err?.code)){requestMode('復原工作階段已失效。請重新申請連結。',true)}
+    else if(['weak_password','same_password'].includes(err?.code))status('密碼不符合強度要求或與原密碼相同。請另選新密碼。',true);
+    else status('尚未確認密碼設定成功。請稍後再試；若已更新，可返回登入頁試用新密碼。',true);
+  }finally{busy=false;$('update').disabled=false}
+};
+window.addEventListener('pagehide',()=>{token=null;$('passwordForm').reset()});
+window.addEventListener('pageshow',e=>{if(e.persisted&&(!$('passwordForm').hidden||busy)){location.replace(PAGE)}});
+if(!official){
+  $('intro').textContent='請直接從正式 CKD 協作室開啟密碼復原。本頁於預覽、內嵌或其他網址不會發送復原申請。';
+  status('目前不是正式復原網址。',true);
+}else receive();
+})();
+</script>
+</body>
+</html>
